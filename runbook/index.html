@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Skills Runbook · Matt Pocock's 14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory:        #F5F2EB;
+    --ivory-2:      #EFEAE0;
+    --paper:        #FAF8F2;
+    --ink:          #1F1E1B;
+    --ink-2:        #3D3929;
+    --ink-3:        #6B6657;
+    --rule:         #D9D2C2;
+    --rule-soft:    #E6DFCF;
+    --coral:        #CC785C;
+    --coral-deep:   #A85A41;
+    --clay:         #BFA68A;
+    --slate:        #5E5C53;
+    --cream-card:   #FBF8F1;
+    --shadow:       0 1px 0 rgba(31,30,27,0.04), 0 12px 32px -16px rgba(31,30,27,0.12);
+    --serif:        "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans:         "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono:         "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { background-image: radial-gradient(1200px 600px at 80% -10%, rgba(204,120,92,0.06), transparent 60%), radial-gradient(900px 500px at -10% 90%, rgba(94,92,83,0.05), transparent 55%); background-attachment: fixed; }
+
+  a { color: var(--coral-deep); text-decoration: none; border-bottom: 1px solid rgba(168,90,65,0.25); transition: border-color .2s; }
+  a:hover { border-bottom-color: var(--coral-deep); }
+
+  /* Layout */
+  .app { display: grid; grid-template-columns: 320px 1fr; min-height: 100vh; }
+  aside.nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--rule); padding: 36px 28px 60px; background: linear-gradient(180deg, var(--paper) 0%, var(--ivory) 100%); }
+  main { padding: 64px 72px 120px; max-width: 920px; }
+
+  /* Sidebar */
+  .brand { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .brand .mark { font-family: var(--serif); font-weight: 600; font-size: 28px; letter-spacing: -0.02em; color: var(--ink); }
+  .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); display: inline-block; transform: translateY(-4px); }
+  .brand-sub { color: var(--ink-3); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 36px; }
+
+  nav .group { margin-bottom: 26px; }
+  nav .group-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin: 0 8px 10px; font-weight: 500; }
+  nav button.nav-item {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; text-align: left; background: transparent; border: 0;
+    padding: 7px 10px; margin: 1px 0;
+    border-radius: 6px; color: var(--ink-2); font-family: var(--sans); font-size: 14px; cursor: pointer;
+    border-left: 2px solid transparent;
+  }
+  nav button.nav-item:hover { background: rgba(204,120,92,0.06); color: var(--ink); }
+  nav button.nav-item.active { background: rgba(204,120,92,0.10); color: var(--ink); border-left-color: var(--coral); font-weight: 500; }
+  nav button.nav-item .num { font-family: var(--mono); font-size: 11px; color: var(--ink-3); width: 18px; }
+  nav button.nav-item.active .num { color: var(--coral-deep); }
+
+  .nav-footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule-soft); font-size: 12px; color: var(--ink-3); }
+  .nav-footer code { font-family: var(--mono); background: var(--ivory-2); padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+
+  /* Typography */
+  h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); letter-spacing: -0.015em; font-weight: 500; }
+  h1 { font-size: 60px; line-height: 1.02; margin: 0 0 12px; font-weight: 400; letter-spacing: -0.03em; }
+  h1 em { font-style: italic; font-weight: 300; color: var(--coral-deep); }
+  h2 { font-size: 32px; line-height: 1.15; margin: 56px 0 16px; font-weight: 500; }
+  h3 { font-size: 22px; line-height: 1.25; margin: 36px 0 12px; font-weight: 500; }
+  h4 { font-size: 16px; margin: 24px 0 8px; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); font-weight: 600; }
+  p { margin: 0 0 16px; color: var(--ink-2); }
+  ul, ol { padding-left: 22px; margin: 0 0 18px; }
+  li { margin: 6px 0; color: var(--ink-2); }
+  li::marker { color: var(--clay); }
+  strong { color: var(--ink); font-weight: 600; }
+
+  blockquote { border-left: 2px solid var(--coral); padding: 6px 0 6px 22px; margin: 22px 0; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ink-2); }
+
+  hr { border: 0; border-top: 1px solid var(--rule-soft); margin: 48px 0; }
+
+  /* Code */
+  code { font-family: var(--mono); font-size: 0.88em; background: var(--ivory-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+  pre { background: #2A2722; color: #EFEAE0; padding: 18px 20px; border-radius: 8px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; margin: 18px 0; box-shadow: var(--shadow); }
+  pre code { background: transparent; padding: 0; color: inherit; }
+  .cmd { display: inline-flex; align-items: baseline; gap: 8px; background: #2A2722; color: #FAF8F2; padding: 10px 16px; border-radius: 6px; font-family: var(--mono); font-size: 13px; }
+  .cmd::before { content: "›"; color: var(--coral); }
+
+  /* Eyebrow + meta */
+  .eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coral-deep); font-weight: 600; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .eyebrow .bar { flex: 0 0 36px; height: 1px; background: var(--coral); }
+  .lede { font-family: var(--serif); font-size: 22px; line-height: 1.45; color: var(--ink-2); font-weight: 300; font-style: italic; margin: 0 0 36px; max-width: 720px; }
+
+  /* Cards & callouts */
+  .callout { background: var(--cream-card); border: 1px solid var(--rule-soft); border-left: 3px solid var(--coral); padding: 18px 22px; border-radius: 6px; margin: 22px 0; }
+  .callout .label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral-deep); font-weight: 600; margin-bottom: 6px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.muted { border-left-color: var(--clay); }
+  .callout.muted .label { color: var(--slate); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 24px 0; }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--cream-card); border: 1px solid var(--rule-soft); border-radius: 8px; padding: 22px 22px 20px; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--clay); }
+  .card .num { font-family: var(--mono); font-size: 11px; color: var(--clay); letter-spacing: 0.1em; }
+  .card h3 { margin: 8px 0 6px; font-size: 20px; }
+  .card p { font-size: 14px; margin: 0; color: var(--ink-3); }
+  .card a.deep { display: inline-block; margin-top: 12px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral-deep); border: 0; }
+  .card a.deep::after { content: " →"; }
+
+  .pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--ivory-2); color: var(--ink-2); border: 1px solid var(--rule-soft); }
+  .pill.coral { background: rgba(204,120,92,0.10); color: var(--coral-deep); border-color: rgba(204,120,92,0.25); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 24px; }
+
+  /* Triggers / use-when block */
+  .triggers { margin: 18px 0 28px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .triggers li { font-family: var(--mono); font-size: 11px; padding: 3px 9px; background: var(--ivory-2); border: 1px solid var(--rule-soft); border-radius: 999px; color: var(--ink-2); margin: 0; }
+
+  /* Skill header */
+  .skill-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 4px; }
+  .skill-head .skill-num { font-family: var(--mono); font-size: 13px; color: var(--clay); }
+  .skill-head h1 { font-size: 56px; margin: 0; }
+
+  /* Tabs/panes */
+  .pane { display: none; animation: fade .35s ease; }
+  .pane.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Big number list (cheat sheet) */
+  table.cheat { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+  table.cheat th, table.cheat td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  table.cheat th { font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  table.cheat td.cmd-cell { font-family: var(--mono); font-size: 12.5px; color: var(--coral-deep); white-space: nowrap; }
+  table.cheat td.skill-cell { font-family: var(--serif); font-size: 16px; font-weight: 500; }
+
+  /* Process steps */
+  .steps { counter-reset: step; list-style: none; padding-left: 0; margin: 24px 0; }
+  .steps > li { counter-increment: step; position: relative; padding-left: 56px; margin-bottom: 24px; }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: -2px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--paper); border: 1px solid var(--coral); color: var(--coral-deep);
+    font-family: var(--serif); font-size: 18px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps > li > strong:first-child { display: block; font-family: var(--serif); font-size: 18px; color: var(--ink); margin-bottom: 4px; font-weight: 500; }
+
+  /* Hero ornament */
+  .hero-rule { display: flex; align-items: center; gap: 14px; margin: 36px 0 24px; }
+  .hero-rule .line { flex: 1; height: 1px; background: var(--rule); }
+  .hero-rule .glyph { font-family: var(--serif); font-style: italic; color: var(--clay); font-size: 18px; }
+
+  /* Skill group on overview */
+  .group-block { margin: 36px 0 12px; }
+  .group-block h3 { font-style: italic; font-weight: 400; color: var(--ink); font-size: 24px; margin: 0 0 14px; }
+  .group-block .blurb { font-size: 14px; color: var(--ink-3); margin: -8px 0 16px; max-width: 620px; }
+
+  /* responsive */
+  @media (max-width: 1024px) {
+    .app { grid-template-columns: 1fr; }
+    aside.nav { position: static; height: auto; }
+    main { padding: 36px 28px 80px; }
+    h1 { font-size: 42px; }
+    .skill-head h1 { font-size: 38px; }
+    .grid, .grid.three { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="brand"><span class="mark">Skills</span><span class="dot"></span></div>
+    <div class="brand-sub">Runbook · Matt Pocock × Copilot CLI</div>
+    <nav id="nav"></nav>
+    <div class="nav-footer">
+      Installed via <code>npx skills add mattpocock/skills</code><br>
+      Location: <code>~\.agents\skills\</code><br>
+      Active in any new Copilot CLI session.
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+const skills = [
+  // Foundations
+  { id: "setup-matt-pocock-skills", group: "Foundations", name: "setup-matt-pocock-skills",
+    tag: "per-project bootstrap",
+    purpose: "Scaffolds the per-repo configuration the other skills assume — issue-tracker location, triage label vocabulary, and where domain docs live.",
+    triggers: ["first use in a repo", "missing CONTEXT", "switching issue trackers"],
+    body: `
+      <div class="callout"><div class="label">Run this first</div><p>Most other skills assume <code>CONTEXT.md</code>, <code>docs/adr/</code>, and an <code>## Agent skills</code> block in <code>AGENTS.md</code>/<code>CLAUDE.md</code>. This skill writes those. Skip it and the engineering skills will read empty docs and behave badly.</p></div>
+      <h3>What it sets up</h3>
+      <ul>
+        <li><strong>Issue tracker</strong> — GitHub (default if <code>gh</code> remote), GitLab (<code>glab</code>), local-markdown under <code>.scratch/</code>, or freeform "other".</li>
+        <li><strong>Triage label vocabulary</strong> — maps your real labels onto the five canonical roles: <code>needs-triage</code>, <code>needs-info</code>, <code>ready-for-agent</code>, <code>ready-for-human</code>, <code>wontfix</code>.</li>
+        <li><strong>Domain docs layout</strong> — single-context (<code>CONTEXT.md</code> at root) or multi-context (<code>CONTEXT-MAP.md</code> pointing at per-context globs).</li>
+      </ul>
+      <h3>How it behaves</h3>
+      <ol>
+        <li>Explores: <code>git remote -v</code>, <code>AGENTS.md</code>/<code>CLAUDE.md</code>, existing <code>CONTEXT.md</code>, <code>docs/adr/</code>, <code>.scratch/</code>.</li>
+        <li>Asks the three decisions <em>one at a time</em>, with a short explainer per decision.</li>
+        <li>Shows you a draft of the <code>## Agent skills</code> block + three <code>docs/agents/*.md</code> files. You edit before it writes.</li>
+        <li>Never creates <code>AGENTS.md</code> if <code>CLAUDE.md</code> exists (and vice versa).</li>
+      </ol>
+      <h3>Output files</h3>
+      <ul>
+        <li><code>CLAUDE.md</code> or <code>AGENTS.md</code> — gains an <code>## Agent skills</code> section.</li>
+        <li><code>docs/agents/issue-tracker.md</code></li>
+        <li><code>docs/agents/triage-labels.md</code></li>
+        <li><code>docs/agents/domain.md</code></li>
+      </ul>
+      <p class="muted"><em>Re-run only when switching issue trackers — daily edits go straight to <code>docs/agents/*.md</code>.</em></p>
+    `
+  },
+  { id: "grill-with-docs", group: "Foundations", name: "grill-with-docs",
+    tag: "Socratic interview · writes CONTEXT.md + ADRs",
+    purpose: "A relentless interview that walks the design tree, sharpens fuzzy terms against your domain glossary, and updates CONTEXT.md / ADRs inline as decisions crystallise.",
+    triggers: ["stress-test a plan", "sharpen vocabulary", "before building a feature"],
+    body: `
+      <blockquote>Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies one-by-one.</blockquote>
+      <h3>Behavior contract</h3>
+      <ul>
+        <li>One question at a time. Waits for your answer before continuing.</li>
+        <li>Each question comes with the agent's <em>recommended</em> answer.</li>
+        <li>If a question can be answered by exploring the codebase, the agent explores instead of asking.</li>
+      </ul>
+      <h3>What gets updated inline</h3>
+      <ol class="steps">
+        <li><strong>Glossary collisions</strong> — "Your <code>CONTEXT.md</code> defines cancellation as X, but you mean Y — which is it?"</li>
+        <li><strong>Fuzzy terms get sharpened</strong> — "You're saying 'account' — Customer or User?" Resolved terms land in <code>CONTEXT.md</code> immediately, not batched.</li>
+        <li><strong>Concrete scenarios</strong> — invents edge cases to force precise boundaries.</li>
+        <li><strong>Code/spec contradictions surfaced</strong> — "Your code cancels whole orders, but you said partial — which is right?"</li>
+      </ol>
+      <h3>When it offers an ADR</h3>
+      <p>Only when <em>all three</em> are true: (1) hard to reverse, (2) surprising without context, (3) the result of a real trade-off. Otherwise no ADR.</p>
+      <div class="callout muted"><div class="label">CONTEXT.md discipline</div><p>It is a glossary. Not a spec, not a scratch pad, not a place for implementation decisions. If you catch yourself writing how something works, that belongs in code or an ADR.</p></div>
+    `
+  },
+  { id: "grill-me", group: "Foundations", name: "grill-me",
+    tag: "lightweight grilling",
+    purpose: "Plain grilling without the domain-docs side effects. Walks your plan branch-by-branch until you've reached shared understanding.",
+    triggers: ["grill me", "stress-test this", "poke holes"],
+    body: `
+      <h3>What it does</h3>
+      <p>Same Socratic loop as <a href="#grill-with-docs">grill-with-docs</a> — one question at a time, recommended answer included, codebase exploration over guessing — but without writing to <code>CONTEXT.md</code> or proposing ADRs.</p>
+      <h3>Use this when</h3>
+      <ul>
+        <li>You're early — too early to commit terms or decisions to documentation.</li>
+        <li>You're working in a repo that doesn't follow the <code>CONTEXT.md</code> / <code>docs/adr/</code> convention.</li>
+        <li>You want a pressure-test conversation that doesn't leave artifacts.</li>
+      </ul>
+      <p>If the conversation reveals you <em>do</em> want a glossary entry or ADR, switch to <code>/grill-with-docs</code>.</p>
+    `
+  },
+
+  // Architecture & refactor
+  { id: "improve-codebase-architecture", group: "Architecture & refactor", name: "improve-codebase-architecture",
+    tag: "deepening · HTML report · grilling loop",
+    purpose: "Finds shallow modules and proposes deepening refactors — informed by your CONTEXT.md domain language and respecting existing ADRs. Outputs an interactive HTML report with before/after diagrams.",
+    triggers: ["improve architecture", "find refactor opportunities", "make it more testable", "make it AI-navigable"],
+    body: `
+      <div class="callout"><div class="label">Centerpiece skill for refactoring</div><p>This is the one you'll lean on hardest for the crosstown → 47doors plan. It only produces good output if <code>CONTEXT.md</code> exists, so run <code>/setup-matt-pocock-skills</code> + <code>/grill-with-docs</code> first.</p></div>
+      <h3>The vocabulary it forces</h3>
+      <ul>
+        <li><strong>Module</strong> — anything with an interface and an implementation (function, class, package, slice).</li>
+        <li><strong>Interface</strong> — everything a caller must know: types, invariants, error modes, ordering, config. Not just the type signature.</li>
+        <li><strong>Depth</strong> — leverage at the interface. Deep = lots of behavior behind a small interface. Shallow = interface nearly as complex as the implementation.</li>
+        <li><strong>Seam</strong> — where an interface lives; where behavior can be altered without editing in place. (Use this, not "boundary".)</li>
+        <li><strong>Adapter</strong> — a concrete thing satisfying an interface at a seam. <em>One adapter = hypothetical seam. Two adapters = real seam.</em></li>
+        <li><strong>Locality</strong> — what maintainers get from depth: change, bugs, knowledge concentrated in one place.</li>
+      </ul>
+      <h3>The deletion test</h3>
+      <blockquote>Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.</blockquote>
+      <h3>Process</h3>
+      <ol class="steps">
+        <li><strong>Explore</strong> — reads <code>CONTEXT.md</code> and area ADRs first. Uses an Explore sub-agent to walk the codebase looking for friction: shallow modules, untested seams, pure functions extracted only for testability, tightly-coupled modules leaking across seams.</li>
+        <li><strong>HTML report</strong> — writes a self-contained HTML file (Tailwind + Mermaid via CDN) to your OS temp dir, opens it in your browser. Each candidate gets: files involved, problem, solution in plain English, benefits framed as leverage/locality, before/after diagram, and a strength badge (<em>Strong</em>, <em>Worth exploring</em>, <em>Speculative</em>). Ends with a Top Recommendation.</li>
+        <li><strong>Grilling loop</strong> — you pick a candidate; the agent grills you on constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive. Updates <code>CONTEXT.md</code> live. If you reject with a load-bearing reason, it offers to write that as an ADR so future runs don't re-suggest the same thing.</li>
+      </ol>
+      <h3>ADR conflicts</h3>
+      <p>If a candidate contradicts an existing ADR, the report only surfaces it when the friction is real enough to revisit the ADR — with a warning callout: <em>"contradicts ADR-0007 — but worth reopening because…"</em>. It will not spam you with theoretical refactors every ADR forbids.</p>
+    `
+  },
+  { id: "zoom-out", group: "Architecture & refactor", name: "zoom-out",
+    tag: "map the unfamiliar",
+    purpose: "Asks the agent to go up a level of abstraction and give you a map of relevant modules and callers in the project's own domain vocabulary.",
+    triggers: ["unfamiliar code", "give me a map", "what calls this"],
+    body: `
+      <blockquote>I don't know this area of code well. Go up a layer of abstraction. Give me a map of all the relevant modules and callers, using the project's domain glossary vocabulary.</blockquote>
+      <h3>How to use it</h3>
+      <p>Drop <code>/zoom-out</code> when you've been bouncing between small files and lost the shape. It's the antidote to context tunnel-vision in a long refactor session.</p>
+      <p>It's <code>disable-model-invocation: true</code> — meaning the agent won't auto-trigger it. You ask for it explicitly.</p>
+    `
+  },
+  { id: "caveman", group: "Architecture & refactor", name: "caveman",
+    tag: "compressed responses",
+    purpose: "Ultra-terse output mode. Cuts ~75% of tokens by dropping articles, filler, and pleasantries while keeping every bit of technical substance intact.",
+    triggers: ["caveman mode", "be brief", "less tokens", "/caveman"],
+    body: `
+      <h3>Rules</h3>
+      <p>Drop: articles (a/an/the), filler (just/really/basically), pleasantries, hedging. Fragments OK. Short synonyms. Abbreviate (DB/auth/config/req/res/fn/impl). Use arrows for causality (X → Y). Technical terms stay exact. Code blocks unchanged. Errors quoted exact.</p>
+      <h3>Example</h3>
+      <p><strong>Not:</strong> <em>"Sure! I'd be happy to help you with that. The issue you're experiencing is likely caused by..."</em></p>
+      <p><strong>Yes:</strong> <code>Bug in auth middleware. Token expiry check use &lt; not &lt;=. Fix:</code></p>
+      <h3>Persistence + exceptions</h3>
+      <ul>
+        <li>Once invoked, active <em>every response</em> — no filler drift, no revert.</li>
+        <li>Off only when you say "stop caveman" or "normal mode".</li>
+        <li>Auto-drops temporarily for: security warnings, destructive-action confirmations, multi-step sequences where fragment order risks misread, or when you ask to clarify. Resumes after.</li>
+      </ul>
+    `
+  },
+
+  // Build & test
+  { id: "tdd", group: "Build & test", name: "tdd",
+    tag: "red → green → refactor · vertical slices",
+    purpose: "Test-first discipline with one hard rule: vertical slices, never horizontal. Tests verify behavior through public interfaces — not implementation details.",
+    triggers: ["TDD", "red-green-refactor", "test-first", "integration test for X"],
+    body: `
+      <div class="callout"><div class="label">The anti-pattern this exists to prevent</div><p><strong>Do not write all tests first, then all implementation.</strong> Bulk-written tests test imagined behavior, not actual. They lock in the <em>shape</em> of things (signatures, data structures) and become insensitive to real change. You commit to a test structure before understanding the implementation.</p></div>
+      <h3>Vertical, not horizontal</h3>
+      <pre><code>WRONG (horizontal):
+  RED:   test1, test2, test3, test4, test5
+  GREEN: impl1, impl2, impl3, impl4, impl5
+
+RIGHT (vertical):
+  RED→GREEN: test1→impl1
+  RED→GREEN: test2→impl2
+  ...</code></pre>
+      <h3>What makes a good test</h3>
+      <p>Reads like a specification — <em>"user can checkout with valid cart"</em>. Exercises real code paths through the public API. Survives refactors because it doesn't know about internal structure. If renaming an internal function breaks the test, the test was testing implementation, not behavior.</p>
+      <h3>Workflow</h3>
+      <ol class="steps">
+        <li><strong>Plan</strong> — confirm public interface with the user. List behaviors to test (not implementation steps). Identify opportunities for deep modules. Get approval before writing anything.</li>
+        <li><strong>Tracer bullet</strong> — one test, one minimal implementation. Proves the path end-to-end.</li>
+        <li><strong>Incremental loop</strong> — one test at a time. Only enough code to pass. Don't anticipate future tests.</li>
+        <li><strong>Refactor</strong> — only when GREEN. Extract duplication, deepen modules, run tests after each step. <strong>Never refactor while RED.</strong></li>
+      </ol>
+      <h3>Per-cycle checklist</h3>
+      <ul>
+        <li>Test describes behavior, not implementation</li>
+        <li>Test uses public interface only</li>
+        <li>Test would survive an internal refactor</li>
+        <li>Code is minimal for this test</li>
+        <li>No speculative features added</li>
+      </ul>
+    `
+  },
+  { id: "prototype", group: "Build & test", name: "prototype",
+    tag: "throwaway · two branches",
+    purpose: "Build a throwaway prototype to answer one question before committing. Routes between a terminal app (for state/logic) or several radically different UI variations on one route.",
+    triggers: ["prototype this", "let me play with it", "try a few designs", "does this state model feel right"],
+    body: `
+      <blockquote>A prototype is throwaway code that answers a question. The question decides the shape.</blockquote>
+      <h3>Pick a branch</h3>
+      <ul>
+        <li><strong>"Does this logic / state model feel right?"</strong> → tiny interactive terminal app that pushes the state machine through cases hard to reason about on paper.</li>
+        <li><strong>"What should this look like?"</strong> → several radically different UI variations on a single route, switchable via a URL search param and a floating bottom bar.</li>
+      </ul>
+      <p>Getting the branch wrong wastes the whole prototype. If ambiguous: backend module → logic; page/component → UI. State the assumption at the top.</p>
+      <h3>Rules that apply to both</h3>
+      <ol>
+        <li><strong>Throwaway from day one, and clearly marked as such.</strong> Locate the prototype code next to what it's prototyping for; name it so a casual reader sees it's not production.</li>
+        <li><strong>One command to run.</strong> Whatever the project's task runner supports.</li>
+        <li><strong>No persistence by default.</strong> State in memory. Persistence is what you're checking, not what you depend on.</li>
+        <li><strong>Skip the polish.</strong> No tests, no error handling beyond what's needed to run. No abstractions.</li>
+        <li><strong>Surface the state.</strong> After every action (logic) or variant switch (UI), print/render the full relevant state.</li>
+        <li><strong>Delete or absorb when done.</strong> The <em>answer</em> is the only thing worth keeping — capture it in a commit message, ADR, issue, or <code>NOTES.md</code> next to the prototype.</li>
+      </ol>
+    `
+  },
+  { id: "diagnose", group: "Build & test", name: "diagnose",
+    tag: "hard bugs · perf regressions",
+    purpose: "Disciplined diagnosis loop. The whole skill is one belief: if you have a fast deterministic pass/fail signal for the bug, you will find the cause. Everything else is mechanical.",
+    triggers: ["diagnose this", "debug this", "something is broken", "it's throwing", "performance regression"],
+    body: `
+      <div class="callout"><div class="label">Phase 1 is the whole skill</div><p>If you have a fast, deterministic, agent-runnable pass/fail signal for the bug, you will find the cause — bisection, hypothesis testing, and instrumentation all just consume that signal. If you don't have one, no amount of staring at code saves you. <strong>Spend disproportionate effort building the loop. Be aggressive. Be creative. Refuse to give up.</strong></p></div>
+      <h3>Ways to build a feedback loop (try roughly in this order)</h3>
+      <ol>
+        <li>Failing test at whatever seam reaches the bug.</li>
+        <li>Curl / HTTP script against a running dev server.</li>
+        <li>CLI invocation diffing stdout against a known-good snapshot.</li>
+        <li>Headless browser script (Playwright/Puppeteer) asserting on DOM/console/network.</li>
+        <li>Replay a captured trace — save a real payload/event log, replay it in isolation.</li>
+        <li>Throwaway harness — one service, mocked deps, single function call.</li>
+        <li>Property / fuzz loop — 1000 random inputs.</li>
+        <li>Bisection harness — automate "boot at state X, check, repeat" so <code>git bisect run</code> works.</li>
+        <li>Differential loop — same input through old vs new, diff outputs.</li>
+        <li>HITL bash script. Last resort. Drive the human with <code>scripts/hitl-loop.template.sh</code>.</li>
+      </ol>
+      <h3>Iterate on the loop itself</h3>
+      <p>Treat the loop as a product. Faster? Sharper signal? More deterministic? <em>"A 30-second flaky loop is barely better than no loop. A 2-second deterministic loop is a debugging superpower."</em></p>
+      <h3>Non-deterministic bugs</h3>
+      <p>Goal isn't a clean repro — it's a <em>higher reproduction rate</em>. Loop the trigger 100×, parallelise, add stress, inject sleeps. 50%-flake is debuggable; 1% isn't.</p>
+      <h3>The six phases</h3>
+      <ol class="steps">
+        <li><strong>Build a feedback loop</strong> — don't proceed until you have one you believe in.</li>
+        <li><strong>Reproduce</strong> — confirm the loop produces <em>the user's</em> failure mode, not a nearby one. Wrong bug = wrong fix.</li>
+        <li><strong>Hypothesise</strong> — generate 3–5 ranked, <em>falsifiable</em> hypotheses before testing any. Format: <em>"If X is the cause, then changing Y will make the bug disappear / changing Z will make it worse."</em> Show the ranked list to the user before testing — cheap checkpoint, big time saver.</li>
+        <li><strong>Instrument</strong> — each probe maps to a specific prediction. Change one variable at a time. Prefer debugger/REPL over logs; one breakpoint beats ten logs. Tag every debug log with a unique prefix like <code>[DEBUG-a4f2]</code> so cleanup is one grep. For perf: measure first, fix second.</li>
+        <li><strong>Fix + regression test</strong> — write the test <em>before</em> the fix, but only if there's a <em>correct seam</em> (one that exercises the real bug pattern as it occurs at the call site). If no correct seam exists, that itself is the finding — note it; the architecture is preventing the bug from being locked down.</li>
+        <li><strong>Cleanup + post-mortem</strong> — original repro gone, regression test green, all <code>[DEBUG-...]</code> removed, throwaway code deleted, hypothesis that turned out correct stated in the commit. Then ask: <em>what would have prevented this bug?</em> If the answer is architectural — hand off to <code>/improve-codebase-architecture</code>.</li>
+      </ol>
+    `
+  },
+
+  // Plan & ship
+  { id: "to-prd", group: "Plan & ship", name: "to-prd",
+    tag: "synthesise · publish to tracker",
+    purpose: "Turns the current conversation context into a PRD and publishes it to your issue tracker. Does NOT interview you — just synthesises what's already known.",
+    triggers: ["write a PRD", "publish this as a PRD", "turn this convo into a spec"],
+    body: `
+      <h3>Process</h3>
+      <ol class="steps">
+        <li><strong>Explore the repo</strong> if needed — uses the project's domain glossary throughout, respects ADRs.</li>
+        <li><strong>Sketch the modules</strong> to build or modify, hunting for deep-module opportunities. Confirms with you which modules match expectations and which need tests.</li>
+        <li><strong>Write + publish</strong> — uses the template below, applies the <code>ready-for-agent</code> label, no extra triage step.</li>
+      </ol>
+      <h3>PRD template sections</h3>
+      <ul>
+        <li><strong>Problem statement</strong> — from the user's perspective.</li>
+        <li><strong>Solution</strong> — from the user's perspective.</li>
+        <li><strong>User stories</strong> — a <em>long</em> numbered list in <em>"As a &lt;actor&gt;, I want &lt;feature&gt;, so that &lt;benefit&gt;"</em> form. Cover everything.</li>
+        <li><strong>Implementation decisions</strong> — modules, interface shapes, clarifications, schema/API contracts. No file paths or code snippets (they go stale). Exception: a prototype-derived schema/state machine/reducer/type shape can be inlined if prose can't capture it precisely.</li>
+        <li><strong>Testing decisions</strong> — what makes a good test, which modules will be tested, prior art in the codebase.</li>
+        <li><strong>Out of scope</strong></li>
+        <li><strong>Further notes</strong></li>
+      </ul>
+      <p class="muted"><em>Requires <code>/setup-matt-pocock-skills</code> to have run — needs to know the issue tracker.</em></p>
+    `
+  },
+  { id: "to-issues", group: "Plan & ship", name: "to-issues",
+    tag: "vertical slices · tracer bullets",
+    purpose: "Breaks a plan/PRD into independently-grabbable issues via vertical slices. Each slice cuts through every layer, end-to-end, and is demoable on its own.",
+    triggers: ["break this into issues", "create tickets from this PRD", "split the work"],
+    body: `
+      <h3>The slicing rules</h3>
+      <ul>
+        <li>Each slice delivers a <strong>narrow but COMPLETE path</strong> through every layer — schema, API, UI, tests.</li>
+        <li>A completed slice is demoable or verifiable on its own.</li>
+        <li>Prefer many thin slices over few thick ones.</li>
+        <li>Mark each slice <strong>AFK</strong> (an agent can finish it without humans) or <strong>HITL</strong> (needs human judgment — architectural decision, design review). Prefer AFK.</li>
+      </ul>
+      <h3>Process</h3>
+      <ol class="steps">
+        <li><strong>Gather context</strong> — if you pass an issue ref, it fetches the body and comments first.</li>
+        <li><strong>Explore</strong> if not already done. Issue titles use your domain glossary.</li>
+        <li><strong>Draft vertical slices</strong> — tracer bullets, not horizontal layers.</li>
+        <li><strong>Quiz you</strong> — presents a numbered list per slice with title, type (HITL/AFK), <em>blocked by</em>, and user stories covered. Asks: right granularity? Dependencies correct? Anything to merge/split? Marked AFK vs HITL correctly? Iterates until you approve.</li>
+        <li><strong>Publish</strong> — pushes to the tracker in dependency order so real issue IDs can be referenced in "Blocked by". Applies the AFK-ready triage label.</li>
+      </ol>
+      <h3>Issue body template</h3>
+      <ul>
+        <li><strong>Parent</strong> (if the source was an existing issue)</li>
+        <li><strong>What to build</strong> — concise, end-to-end behavior. No file paths or code snippets. Exception: prototype-derived schemas/state machines if prose is insufficient.</li>
+        <li><strong>Acceptance criteria</strong> — checkbox list.</li>
+        <li><strong>Blocked by</strong> — references, or <em>"None — can start immediately"</em>.</li>
+      </ul>
+    `
+  },
+  { id: "triage", group: "Plan & ship", name: "triage",
+    tag: "five-state machine · agent-brief discipline",
+    purpose: "Moves issues through a small state machine driven by triage roles. Designed to prepare durable agent-briefs for AFK work — and quietly grow an out-of-scope knowledge base so the same rejections aren't relitigated.",
+    triggers: ["triage", "review incoming bugs", "prepare issues for an AFK agent", "manage the backlog"],
+    body: `
+      <div class="callout"><div class="label">Disclosure rule</div><p>Every comment or issue posted to the tracker during triage <strong>must</strong> start with the line: <em>"This was generated by AI during triage."</em></p></div>
+      <h3>Roles</h3>
+      <p>Two <strong>category</strong> roles: <code>bug</code>, <code>enhancement</code>. Five <strong>state</strong> roles:</p>
+      <ul>
+        <li><code>needs-triage</code> — maintainer needs to evaluate</li>
+        <li><code>needs-info</code> — waiting on the reporter</li>
+        <li><code>ready-for-agent</code> — fully specified, AFK-ready</li>
+        <li><code>ready-for-human</code> — needs human implementation</li>
+        <li><code>wontfix</code> — will not be actioned</li>
+      </ul>
+      <p>Every triaged issue carries exactly one category + one state. (The actual label strings are whatever <code>/setup-matt-pocock-skills</code> recorded.)</p>
+      <h3>Triage a specific issue</h3>
+      <ol class="steps">
+        <li><strong>Gather context</strong> — full issue body, comments, labels, dates. Parse any prior triage notes so resolved questions aren't re-asked. Check <code>.out-of-scope/*.md</code> for prior rejections that resemble this issue.</li>
+        <li><strong>Recommend</strong> a category + state with reasoning, plus a brief codebase summary. Wait for direction.</li>
+        <li><strong>Reproduce (bugs only)</strong> — before any grilling, attempt repro. A confirmed repro makes a much stronger agent brief; insufficient detail is a strong <em>needs-info</em> signal.</li>
+        <li><strong>Grill</strong> if needed — runs a <code>/grill-with-docs</code> session.</li>
+        <li><strong>Apply the outcome</strong>: post an <em>agent brief</em> for <code>ready-for-agent</code>, same structure with a "can't be delegated because…" for <code>ready-for-human</code>, triage-notes template for <code>needs-info</code>, polite explanation + close for <code>wontfix</code> (bug), or write to <code>.out-of-scope/</code> + link + close for <code>wontfix</code> (enhancement).</li>
+      </ol>
+      <h3>The needs-info template</h3>
+      <pre><code>## Triage Notes
+
+**What we've established so far:**
+- point 1
+- point 2
+
+**What we still need from you (@reporter):**
+- question 1
+- question 2</code></pre>
+      <p>Capture everything resolved during grilling under "established so far" so the work isn't lost. Questions must be specific and actionable — not <em>"please provide more info"</em>.</p>
+    `
+  },
+  { id: "handoff", group: "Plan & ship", name: "handoff",
+    tag: "compact the session",
+    purpose: "Compacts the current conversation into a handoff document a fresh agent (or future-you) can pick up.",
+    triggers: ["hand this off", "end of session", "write up where we are"],
+    body: `
+      <h3>What it does</h3>
+      <ul>
+        <li>Writes a handoff document to your OS temp dir — <strong>not</strong> the workspace.</li>
+        <li>Includes a <strong>"suggested skills"</strong> section listing which skills the next agent should invoke first.</li>
+        <li>Does <strong>not</strong> duplicate content already captured in PRDs, plans, ADRs, issues, commits, or diffs — references them by path/URL instead.</li>
+        <li>Redacts API keys, passwords, and PII automatically.</li>
+        <li>If you pass an argument, it's treated as "what the next session will focus on" and the doc is tailored accordingly.</li>
+      </ul>
+      <p class="muted"><em>Use at natural breakpoints — finished a refactor candidate, completed a debugging cycle, paused mid-PRD. Pairs well with closing the laptop.</em></p>
+    `
+  },
+
+  // Meta
+  { id: "write-a-skill", group: "Meta", name: "write-a-skill",
+    tag: "author new skills",
+    purpose: "Helps you create new agent skills with proper structure, progressive disclosure, and bundled resources.",
+    triggers: ["write a new skill", "create a skill for X", "I want a custom skill"],
+    body: `
+      <h3>Process</h3>
+      <ol class="steps">
+        <li><strong>Gather requirements</strong> — what task/domain, what use cases, does it need executable scripts or just instructions, any reference materials.</li>
+        <li><strong>Draft</strong> — <code>SKILL.md</code> with concise instructions, supplementary <code>REFERENCE.md</code>/<code>EXAMPLES.md</code> only if content exceeds ~500 lines, utility scripts only if a deterministic operation needs them.</li>
+        <li><strong>Review with the user</strong> — does it cover the use cases? Anything missing? Section more/less detailed?</li>
+      </ol>
+      <h3>Structure</h3>
+      <pre><code>skill-name/
+├── SKILL.md           # required
+├── REFERENCE.md       # if needed
+├── EXAMPLES.md        # if needed
+└── scripts/           # if deterministic ops
+    └── helper.js</code></pre>
+      <h3>The description is everything</h3>
+      <p>The description is <strong>the only thing your agent sees</strong> when deciding which skill to load. It's surfaced in the system prompt alongside all installed skills.</p>
+      <ul>
+        <li>Max 1024 chars, third person.</li>
+        <li>First sentence: <em>what it does</em>.</li>
+        <li>Second sentence: <em>"Use when [specific triggers]"</em>.</li>
+      </ul>
+      <p><strong>Good:</strong> <em>"Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when user mentions PDFs, forms, or document extraction."</em></p>
+      <p><strong>Bad:</strong> <em>"Helps with documents."</em></p>
+      <h3>Review checklist</h3>
+      <ul>
+        <li>Description includes triggers ("Use when…")</li>
+        <li><code>SKILL.md</code> under 100 lines</li>
+        <li>No time-sensitive info</li>
+        <li>Consistent terminology</li>
+        <li>Concrete examples included</li>
+        <li>References one level deep</li>
+      </ul>
+    `
+  },
+];
+
+const overviewPane = () => `
+  <div class="eyebrow"><span class="bar"></span> Runbook · v1</div>
+  <h1>Fourteen skills, <em>one workflow.</em></h1>
+  <p class="lede">Matt Pocock's skill pack turns Copilot CLI into a disciplined collaborator: it grills you before it codes, deepens modules instead of multiplying them, and refuses to debug without a feedback loop. This runbook is how to actually use it.</p>
+
+  <div class="hero-rule"><span class="line"></span><span class="glyph">§</span><span class="line"></span></div>
+
+  <h2>What you just installed</h2>
+  <p>All 14 skills now live at <code>~\\.agents\\skills\\</code> and are auto-loaded by Copilot CLI in any new session. Verify with:</p>
+  <div class="cmd">npx skills list -g</div>
+
+  <h2>The shape of the workflow</h2>
+  <p>The skills are designed to chain. They aren't 14 independent tools — they're a pipeline. Per project, the order is roughly:</p>
+  <ol class="steps">
+    <li><strong>Bootstrap</strong> — <code>/setup-matt-pocock-skills</code> then <code>/grill-with-docs</code>. Writes <code>CONTEXT.md</code> and seeds <code>docs/adr/</code>. Everything downstream assumes these exist.</li>
+    <li><strong>Plan</strong> — <code>/to-prd</code> → <code>/to-issues</code>. Turns a conversation into a PRD and a stack of AFK-ready tickets.</li>
+    <li><strong>Build</strong> — <code>/prototype</code> for one-question explorations, <code>/tdd</code> for production work, <code>/diagnose</code> when something breaks.</li>
+    <li><strong>Refactor</strong> — <code>/improve-codebase-architecture</code> finds shallow modules; <code>/zoom-out</code> when you lose the map.</li>
+    <li><strong>Manage</strong> — <code>/triage</code> on incoming issues, <code>/handoff</code> when you stop for the day.</li>
+  </ol>
+
+  <h2>The fourteen, grouped</h2>
+  ${["Foundations","Architecture & refactor","Build & test","Plan & ship","Meta"].map(group => `
+    <div class="group-block">
+      <h3>${group}</h3>
+      ${groupBlurb(group)}
+      <div class="grid">
+        ${skills.filter(s => s.group === group).map(s => `
+          <div class="card">
+            <div class="num">/${s.name}</div>
+            <h3>${s.name}</h3>
+            <p>${s.purpose}</p>
+            <a class="deep" href="#${s.id}" data-skill="${s.id}">Open</a>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("")}
+
+  <hr/>
+  <h2>Recommended reading order</h2>
+  <p>If you're going straight into the crosstown refactor, hit these in order:</p>
+  <ol>
+    <li><a href="#setup" data-tab="setup">Setup &amp; conventions</a> — what to do in a fresh repo.</li>
+    <li><a href="#setup-matt-pocock-skills" data-skill="setup-matt-pocock-skills">setup-matt-pocock-skills</a></li>
+    <li><a href="#grill-with-docs" data-skill="grill-with-docs">grill-with-docs</a></li>
+    <li><a href="#improve-codebase-architecture" data-skill="improve-codebase-architecture">improve-codebase-architecture</a></li>
+    <li><a href="#workflows" data-tab="workflows">Workflows</a> — the end-to-end crosstown refactor playbook.</li>
+    <li><a href="#cheatsheet" data-tab="cheatsheet">Cheat sheet</a> — keep open in another tab.</li>
+  </ol>
+`;
+
+function groupBlurb(group) {
+  const m = {
+    "Foundations": `<p class="blurb">Per-project setup and the Socratic interviews that produce your domain glossary and decision records. These are load-bearing for everything else.</p>`,
+    "Architecture & refactor": `<p class="blurb">Finding and fixing shallow modules. The vocabulary is unusually precise here — depth, seam, adapter, locality — and the report is interactive HTML.</p>`,
+    "Build & test": `<p class="blurb">How to write code with the agent: vertical-slice TDD, throwaway prototypes for state machines and UI variations, and a feedback-loop-first bug discipline.</p>`,
+    "Plan & ship": `<p class="blurb">PRDs, tracer-bullet issues, a five-state triage machine, and clean session handoffs. All wired to your issue tracker.</p>`,
+    "Meta": `<p class="blurb">Author your own skills.</p>`,
+  };
+  return m[group] || "";
+}
+
+const setupPane = () => `
+  <div class="eyebrow"><span class="bar"></span> Conventions</div>
+  <h1>Setup &amp; conventions</h1>
+  <p class="lede">Almost every skill in this pack assumes a small set of files in your repo. Get those right once per project and the rest of the pack is sharp; skip them and the engineering skills behave like a confused intern.</p>
+
+  <h2>The convention</h2>
+  <pre><code>repo/
+├── CLAUDE.md  (or AGENTS.md)        ← has an "## Agent skills" block
+├── CONTEXT.md                       ← domain glossary, NOT a spec
+├── docs/
+│   ├── adr/                         ← architecture decision records
+│   │   ├── 0001-event-sourced-orders.md
+│   │   └── 0002-postgres-for-write-model.md
+│   └── agents/
+│       ├── issue-tracker.md         ← where issues live + how to use them
+│       ├── triage-labels.md         ← canonical role → your label mapping
+│       └── domain.md                ← single-context vs multi-context layout
+└── .out-of-scope/                   ← grown by triage; rejected enhancements
+    └── infinite-scroll-feed.md</code></pre>
+
+  <h3>CONTEXT.md is a glossary, not a spec</h3>
+  <p>This rule is enforced by <code>/grill-with-docs</code> and respected by every other skill that reads it. <code>CONTEXT.md</code> answers <em>"what does this word mean in this codebase"</em> — not <em>"how does the system work"</em>. Implementation details belong in code; trade-offs belong in ADRs.</p>
+
+  <h3>ADRs are sparse on purpose</h3>
+  <p>Skills only offer an ADR when all three are true: <em>hard to reverse</em>, <em>surprising without context</em>, and <em>the result of a real trade-off</em>. If any is missing, no ADR. This keeps <code>docs/adr/</code> from drowning in noise.</p>
+
+  <h3>Multi-context monorepos</h3>
+  <p>If you have a monorepo with separate domain boundaries (e.g. <code>billing</code> and <code>ordering</code>), put a <code>CONTEXT-MAP.md</code> at the root and per-context <code>CONTEXT.md</code> files alongside their code. Skills will look up the right one based on what files they're touching.</p>
+
+  <h2>First-time setup, step by step</h2>
+  <ol class="steps">
+    <li><strong>Open Copilot CLI in the repo.</strong> A fresh session loads all global skills.<div class="cmd">cd C:\\Users\\segayle\\repos\\crosstown && copilot</div></li>
+    <li><strong>Run setup.</strong> Three quick decisions: issue tracker, label vocabulary, domain layout.<div class="cmd">/setup-matt-pocock-skills</div></li>
+    <li><strong>Seed the glossary.</strong> A real Socratic interview. Expect ~30 minutes the first time on a non-trivial codebase. The output is a <code>CONTEXT.md</code> that the other skills will actually use.<div class="cmd">/grill-with-docs</div></li>
+    <li><strong>Smoke test.</strong> Ask for a tour of an area you know well — does the response use your CONTEXT.md vocabulary? If yes, you're ready.<div class="cmd">/zoom-out</div></li>
+  </ol>
+
+  <h2>Per-project, not per-session</h2>
+  <p>Setup is per-repo. You do it once for crosstown and once for 47doors. The 14 skills themselves stay installed globally — only the <code>CONTEXT.md</code>, <code>docs/adr/</code>, and <code>docs/agents/</code> contents are local.</p>
+
+  <h2>If a skill seems confused</h2>
+  <p>The most common failure mode: a skill that needs context doesn't find it. Re-read what it says it's looking for. If <code>docs/agents/issue-tracker.md</code> is empty, <code>/to-issues</code> won't know where to publish. If <code>CONTEXT.md</code> is missing, <code>/improve-codebase-architecture</code> will propose generic refactors instead of domain-shaped ones.</p>
+  <div class="callout muted"><div class="label">Repair</div><p>Re-run <code>/setup-matt-pocock-skills</code> only when switching issue trackers or starting fresh. For day-to-day edits, just open <code>docs/agents/*.md</code> and fix them by hand.</p></div>
+`;
+
+const workflowsPane = () => `
+  <div class="eyebrow"><span class="bar"></span> Playbooks</div>
+  <h1>Workflows</h1>
+  <p class="lede">The skills compose. Here are three end-to-end recipes — the refactor you're about to run on crosstown, a bug-fix loop, and a green-field feature.</p>
+
+  <h2>① The crosstown refactor</h2>
+  <p>The full sequence for the refactor you announced. Fastest path from "I want to clean this up" to a deepened module with a real test seam.</p>
+  <ol class="steps">
+    <li><strong>Bootstrap the repo</strong><div class="cmd">/setup-matt-pocock-skills</div><div class="cmd">/grill-with-docs</div>
+      <p>Skip neither. <code>improve-codebase-architecture</code> with no <code>CONTEXT.md</code> produces generic noise instead of suggestions that use your domain language.</p>
+    </li>
+    <li><strong>Get the map</strong><div class="cmd">/zoom-out</div>
+      <p>Sanity check that the agent's mental model of crosstown matches yours.</p>
+    </li>
+    <li><strong>Generate refactor candidates</strong><div class="cmd">/improve-codebase-architecture</div>
+      <p>You'll get an HTML report in your browser with ranked candidates, each with a before/after diagram and a recommendation strength. Pick one.</p>
+    </li>
+    <li><strong>Grill the candidate</strong>
+      <p>The skill drops into a grilling loop. Walk the design tree with it. <code>CONTEXT.md</code> updates inline as new concepts surface; ADRs get offered when a real trade-off has been made.</p>
+    </li>
+    <li><strong>Implement with TDD</strong><div class="cmd">/tdd</div>
+      <p>Vertical slices. One test → one minimal implementation → repeat. Refactor only on green.</p>
+    </li>
+    <li><strong>Handoff at the breakpoint</strong><div class="cmd">/handoff "finishing the deepened intake module"</div>
+      <p>Writes a doc to your OS temp dir. Next session starts with full context, including which skills to invoke first.</p>
+    </li>
+  </ol>
+
+  <h2>② Hunting a hard bug</h2>
+  <ol class="steps">
+    <li><strong>Frame it</strong><div class="cmd">/diagnose</div>
+      <p>The skill refuses to proceed past Phase 1 until you have a feedback loop. That's the point.</p>
+    </li>
+    <li><strong>Build the loop</strong>
+      <p>Failing test → curl script → headless browser → bisection harness — try them roughly in that order. Iterate the loop until it's fast and deterministic.</p>
+    </li>
+    <li><strong>Hypothesise out loud</strong>
+      <p>The agent generates 3–5 ranked, falsifiable hypotheses. Eyeball the ranking — you often know one is wrong instantly.</p>
+    </li>
+    <li><strong>Instrument minimally</strong>
+      <p>Tag every debug log with <code>[DEBUG-xxxx]</code>. Cleanup is one grep at the end.</p>
+    </li>
+    <li><strong>Regression test + cleanup</strong>
+      <p>Write the test before the fix <em>only if a correct seam exists</em>. If it doesn't, that's the finding — note it and hand off to <code>/improve-codebase-architecture</code>.</p>
+    </li>
+    <li><strong>Post-mortem</strong>
+      <p>What would have prevented this bug? If the answer is architectural, you have your next refactor candidate.</p>
+    </li>
+  </ol>
+
+  <h2>③ A new feature, end-to-end</h2>
+  <ol class="steps">
+    <li><strong>Talk it through with grilling</strong><div class="cmd">/grill-with-docs</div>
+      <p>Sharpen terms, walk the design tree, capture decisions as ADRs where they matter.</p>
+    </li>
+    <li><strong>Prototype if state or UI is unclear</strong><div class="cmd">/prototype</div>
+      <p>Terminal app for state-machine questions; UI-variation route for visual ones. Throwaway. Capture the answer, delete the prototype.</p>
+    </li>
+    <li><strong>Synthesise into a PRD</strong><div class="cmd">/to-prd</div>
+      <p>Publishes to your issue tracker with <code>ready-for-agent</code> applied.</p>
+    </li>
+    <li><strong>Slice into vertical tickets</strong><div class="cmd">/to-issues</div>
+      <p>Each slice is end-to-end and demoable on its own. Mark AFK vs HITL; AFK ones an agent can finish unattended.</p>
+    </li>
+    <li><strong>Build, slice by slice, with TDD</strong><div class="cmd">/tdd</div></li>
+    <li><strong>Triage incoming bugs as users find them</strong><div class="cmd">/triage</div>
+      <p>Each disposition either becomes a stronger agent-brief or grows the <code>.out-of-scope/</code> knowledge base so the same rejections aren't re-litigated.</p>
+    </li>
+  </ol>
+
+  <hr/>
+  <h2>Composition rules of thumb</h2>
+  <ul>
+    <li><strong>Never skip the foundations.</strong> Setup + grill-with-docs aren't optional dressing — the rest of the pack reads what they write.</li>
+    <li><strong>Vertical, not horizontal.</strong> Same principle drives <code>/tdd</code> and <code>/to-issues</code>. Slice end-to-end, repeat.</li>
+    <li><strong>Build the loop first.</strong> For bugs (<code>/diagnose</code>) and for refactors (the deletion test in <code>/improve-codebase-architecture</code>), the discipline is the same: get a falsifiable signal before generating ideas.</li>
+    <li><strong>Capture answers, delete artifacts.</strong> Prototypes get deleted; their <em>answer</em> goes in a commit, ADR, or <code>NOTES.md</code>.</li>
+    <li><strong>Hand off cleanly.</strong> <code>/handoff</code> at every breakpoint costs nothing and pays for itself in the next session.</li>
+  </ul>
+`;
+
+const cheatsheetPane = () => `
+  <div class="eyebrow"><span class="bar"></span> Quick reference</div>
+  <h1>Cheat sheet</h1>
+  <p class="lede">All 14 skills on one page. The shortest possible reminder of when to reach for each.</p>
+  <table class="cheat">
+    <thead><tr><th style="width:200px">Command</th><th style="width:140px">Skill</th><th>Reach for it when…</th></tr></thead>
+    <tbody>
+      ${skills.map(s => `<tr><td class="cmd-cell">/${s.name}</td><td class="skill-cell">${displayName(s.name)}</td><td>${s.purpose}</td></tr>`).join("")}
+    </tbody>
+  </table>
+
+  <h2>Mnemonic chain</h2>
+  <p>If you ever forget the order: <strong>S–G–Z–I–T–P–D–P–I–T–H</strong></p>
+  <ol>
+    <li><strong>S</strong>etup → <strong>G</strong>rill-with-docs → <strong>Z</strong>oom-out</li>
+    <li><strong>I</strong>mprove-codebase-architecture (or <strong>D</strong>iagnose if there's a bug)</li>
+    <li><strong>T</strong>DD or <strong>P</strong>rototype, depending on the question</li>
+    <li><strong>D</strong>one for the day → <strong>P</strong>RD → <strong>I</strong>ssues → <strong>T</strong>riage</li>
+    <li><strong>H</strong>andoff before you close the lid</li>
+  </ol>
+
+  <h2>Slash command quick-call</h2>
+  <p>Inside any Copilot CLI session in a configured repo:</p>
+  <div class="pill-row">
+    ${skills.map(s => `<span class="pill coral">/${s.name}</span>`).join("")}
+  </div>
+
+  <h2>When something feels off</h2>
+  <ul>
+    <li><strong>Suggestions sound generic.</strong> <code>CONTEXT.md</code> is missing or thin — run <code>/grill-with-docs</code>.</li>
+    <li><strong>Skill can't publish issues.</strong> <code>docs/agents/issue-tracker.md</code> is missing — re-run <code>/setup-matt-pocock-skills</code>.</li>
+    <li><strong>Agent keeps suggesting a refactor you've rejected.</strong> Offer to record an ADR next time, so future runs skip it.</li>
+    <li><strong>Agent is being too chatty.</strong> <code>/caveman</code>.</li>
+    <li><strong>You've lost the shape of the codebase.</strong> <code>/zoom-out</code>.</li>
+  </ul>
+`;
+
+function displayName(name) { return name; }
+
+function skillPane(s, idx) {
+  const num = String(idx).padStart(2,"0");
+  return `
+    <div class="eyebrow"><span class="bar"></span> ${s.group}</div>
+    <div class="skill-head">
+      <span class="skill-num">${num}/14</span>
+      <h1>${s.name}</h1>
+    </div>
+    <p class="lede">${s.purpose}</p>
+    <div class="cmd">/${s.name}</div>
+    <div class="pill-row">${s.triggers.map(t => `<span class="pill">${t}</span>`).join("")}</div>
+    <div>${s.body}</div>
+    <hr/>
+    <p class="muted"><em>Source SKILL.md: <code>~\\.agents\\skills\\${s.name}\\SKILL.md</code></em></p>
+  `;
+}
+
+// Build nav + panes
+const tabs = [
+  { id: "overview", label: "Overview", render: overviewPane, group: "Start here" },
+  { id: "setup", label: "Setup & conventions", render: setupPane, group: "Start here" },
+  ...skills.map((s, i) => ({ id: s.id, label: s.name, render: () => skillPane(s, i + 1), group: s.group, num: i + 1 })),
+  { id: "workflows", label: "Workflows", render: workflowsPane, group: "Reference" },
+  { id: "cheatsheet", label: "Cheat sheet", render: cheatsheetPane, group: "Reference" },
+];
+
+function buildNav() {
+  const nav = document.getElementById("nav");
+  const groups = [];
+  tabs.forEach(t => {
+    if (!groups.find(g => g.name === t.group)) groups.push({ name: t.group, items: [] });
+    groups.find(g => g.name === t.group).items.push(t);
+  });
+  nav.innerHTML = groups.map(g => `
+    <div class="group">
+      <div class="group-label">${g.name}</div>
+      ${g.items.map(t => `<button class="nav-item" data-id="${t.id}"><span class="num">${t.num ? String(t.num).padStart(2,"0") : "·"}</span><span>${t.label}</span></button>`).join("")}
+    </div>
+  `).join("");
+}
+
+function show(id) {
+  const tab = tabs.find(t => t.id === id) || tabs[0];
+  document.getElementById("main").innerHTML = `<div class="pane active">${tab.render()}</div>`;
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.id === tab.id));
+  history.replaceState(null, "", "#" + tab.id);
+  window.scrollTo(0, 0);
+}
+
+function wire() {
+  document.addEventListener("click", e => {
+    const navBtn = e.target.closest(".nav-item");
+    if (navBtn) { show(navBtn.dataset.id); return; }
+    const link = e.target.closest("a[data-skill],a[data-tab]");
+    if (link) { e.preventDefault(); show(link.dataset.skill || link.dataset.tab); return; }
+    const cardLink = e.target.closest("a.deep[href^='#']");
+    if (cardLink) { e.preventDefault(); show(cardLink.getAttribute("href").slice(1)); return; }
+  });
+}
+
+buildNav();
+wire();
+const initial = location.hash.slice(1) || "overview";
+show(initial);
+</script>
+</body>
+</html>
